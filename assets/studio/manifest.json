@@ -1,0 +1,584 @@
+{
+  "categories": [
+    {
+      "id": "core",
+      "label": "Core & Interactive Presets"
+    },
+    {
+      "id": "fig08_smooth",
+      "label": "Fig. 8 \u00b7 Smooth Freeform"
+    },
+    {
+      "id": "fig09_model",
+      "label": "Fig. 9 \u00b7 Model Components"
+    },
+    {
+      "id": "fig10_resolution",
+      "label": "Fig. 10 \u00b7 Mesh Resolution"
+    },
+    {
+      "id": "fig11_hole",
+      "label": "Fig. 11 \u00b7 Interior Holes"
+    },
+    {
+      "id": "fig12_nonuniform",
+      "label": "Fig. 12 \u00b7 Non-Uniform Triangulation"
+    },
+    {
+      "id": "fig13_noise",
+      "label": "Fig. 13 \u00b7 Gaussian Noise Stability"
+    }
+  ],
+  "patches": [
+    {
+      "name": "patch_811v",
+      "category": "core",
+      "category_label": "Core & Interactive Presets",
+      "label": "Freeform Saddle (811v)",
+      "file": "patches/patch_811v.json",
+      "num_vertices": 811,
+      "num_faces": 1461,
+      "k_in_mean": 0.003224,
+      "has_ref": false
+    },
+    {
+      "name": "cad_patch",
+      "category": "core",
+      "category_label": "Core & Interactive Presets",
+      "label": "CAD Double-Curved Panel",
+      "file": "patches/cad_patch.json",
+      "num_vertices": 1085,
+      "num_faces": 1840,
+      "k_in_mean": 0.004105,
+      "has_ref": false
+    },
+    {
+      "name": "cad_hole",
+      "category": "core",
+      "category_label": "Core & Interactive Presets",
+      "label": "CAD Panel w/ Cutout Hole",
+      "file": "patches/cad_hole.json",
+      "num_vertices": 1054,
+      "num_faces": 1781,
+      "k_in_mean": 0.004093,
+      "has_ref": false
+    },
+    {
+      "name": "piece_1",
+      "category": "core",
+      "category_label": "Core & Interactive Presets",
+      "label": "Curved Shell Strip",
+      "file": "patches/piece_1.json",
+      "num_vertices": 1054,
+      "num_faces": 1932,
+      "k_in_mean": 0.010559,
+      "has_ref": false
+    },
+    {
+      "name": "smooth_1",
+      "category": "fig08_smooth",
+      "category_label": "Fig. 8 \u00b7 Smooth Freeform",
+      "label": "Smooth Wave I",
+      "file": "patches/smooth_1.json",
+      "num_vertices": 867,
+      "num_faces": 1600,
+      "k_in_mean": 0.001957,
+      "has_ref": true,
+      "ref_k_mean": 0.000618,
+      "ref_drop_pct": 68.4,
+      "ref_d_ha": 0.4639
+    },
+    {
+      "name": "smooth_2",
+      "category": "fig08_smooth",
+      "category_label": "Fig. 8 \u00b7 Smooth Freeform",
+      "label": "Smooth Saddle II",
+      "file": "patches/smooth_2.json",
+      "num_vertices": 735,
+      "num_faces": 1345,
+      "k_in_mean": 0.002226,
+      "has_ref": true,
+      "ref_k_mean": 0.000568,
+      "ref_drop_pct": 74.48,
+      "ref_d_ha": 0.4526
+    },
+    {
+      "name": "smooth_3",
+      "category": "fig08_smooth",
+      "category_label": "Fig. 8 \u00b7 Smooth Freeform",
+      "label": "Smooth Ridge III",
+      "file": "patches/smooth_3.json",
+      "num_vertices": 824,
+      "num_faces": 1522,
+      "k_in_mean": 0.005996,
+      "has_ref": true,
+      "ref_k_mean": 0.000993,
+      "ref_drop_pct": 83.44,
+      "ref_d_ha": 0.6677
+    },
+    {
+      "name": "smooth_4",
+      "category": "fig08_smooth",
+      "category_label": "Fig. 8 \u00b7 Smooth Freeform",
+      "label": "Smooth Twist IV",
+      "file": "patches/smooth_4.json",
+      "num_vertices": 804,
+      "num_faces": 1478,
+      "k_in_mean": 0.003314,
+      "has_ref": true,
+      "ref_k_mean": 0.000318,
+      "ref_drop_pct": 90.39,
+      "ref_d_ha": 0.6627
+    },
+    {
+      "name": "smooth_5",
+      "category": "fig08_smooth",
+      "category_label": "Fig. 8 \u00b7 Smooth Freeform",
+      "label": "Smooth Freeform V",
+      "file": "patches/smooth_5.json",
+      "num_vertices": 1101,
+      "num_faces": 2036,
+      "k_in_mean": 0.004091,
+      "has_ref": true,
+      "ref_k_mean": 0.00076,
+      "ref_drop_pct": 81.41,
+      "ref_d_ha": 0.6441
+    },
+    {
+      "name": "bunny_part1",
+      "category": "fig09_model",
+      "category_label": "Fig. 9 \u00b7 Model Components",
+      "label": "Bunny Head Shell",
+      "file": "patches/bunny_part1.json",
+      "num_vertices": 217,
+      "num_faces": 362,
+      "k_in_mean": 0.054255,
+      "has_ref": true,
+      "ref_k_mean": 0.001115,
+      "ref_drop_pct": 97.94,
+      "ref_d_ha": 1.2164
+    },
+    {
+      "name": "bunny_part3",
+      "category": "fig09_model",
+      "category_label": "Fig. 9 \u00b7 Model Components",
+      "label": "Bunny Body Shell",
+      "file": "patches/bunny_part3.json",
+      "num_vertices": 665,
+      "num_faces": 1178,
+      "k_in_mean": 0.022092,
+      "has_ref": true,
+      "ref_k_mean": 0.00032,
+      "ref_drop_pct": 98.55,
+      "ref_d_ha": 0.8218
+    },
+    {
+      "name": "rabbit_1",
+      "category": "fig09_model",
+      "category_label": "Fig. 9 \u00b7 Model Components",
+      "label": "Rabbit Back Patch",
+      "file": "patches/rabbit_1.json",
+      "num_vertices": 1329,
+      "num_faces": 2535,
+      "k_in_mean": 0.005617,
+      "has_ref": true,
+      "ref_k_mean": 0.003621,
+      "ref_drop_pct": 35.54,
+      "ref_d_ha": 1.198
+    },
+    {
+      "name": "rabbit_2",
+      "category": "fig09_model",
+      "category_label": "Fig. 9 \u00b7 Model Components",
+      "label": "Rabbit Ear Patch",
+      "file": "patches/rabbit_2.json",
+      "num_vertices": 1046,
+      "num_faces": 1956,
+      "k_in_mean": 0.012486,
+      "has_ref": true,
+      "ref_k_mean": 0.000933,
+      "ref_drop_pct": 92.53,
+      "ref_d_ha": 1.0212
+    },
+    {
+      "name": "einstein",
+      "category": "fig09_model",
+      "category_label": "Fig. 9 \u00b7 Model Components",
+      "label": "Einstein Bust Patch",
+      "file": "patches/einstein.json",
+      "num_vertices": 752,
+      "num_faces": 1390,
+      "k_in_mean": 0.0917,
+      "has_ref": true,
+      "ref_k_mean": 0.00023,
+      "ref_drop_pct": 99.75,
+      "ref_d_ha": 0.9176
+    },
+    {
+      "name": "res_500",
+      "category": "fig10_resolution",
+      "category_label": "Fig. 10 \u00b7 Mesh Resolution",
+      "label": "500 Vertices",
+      "file": "patches/res_500.json",
+      "num_vertices": 295,
+      "num_faces": 492,
+      "k_in_mean": 0.017855,
+      "has_ref": true,
+      "ref_k_mean": 0.004317,
+      "ref_drop_pct": 75.82,
+      "ref_d_ha": 0.7785
+    },
+    {
+      "name": "res_1000",
+      "category": "fig10_resolution",
+      "category_label": "Fig. 10 \u00b7 Mesh Resolution",
+      "label": "1,000 Vertices",
+      "file": "patches/res_1000.json",
+      "num_vertices": 776,
+      "num_faces": 1406,
+      "k_in_mean": 0.00618,
+      "has_ref": true,
+      "ref_k_mean": 0.001248,
+      "ref_drop_pct": 79.8,
+      "ref_d_ha": 0.7207
+    },
+    {
+      "name": "res_2000",
+      "category": "fig10_resolution",
+      "category_label": "Fig. 10 \u00b7 Mesh Resolution",
+      "label": "2,000 Vertices",
+      "file": "patches/res_2000.json",
+      "num_vertices": 1860,
+      "num_faces": 3487,
+      "k_in_mean": 0.002507,
+      "has_ref": true,
+      "ref_k_mean": 0.000585,
+      "ref_drop_pct": 76.67,
+      "ref_d_ha": 0.6697
+    },
+    {
+      "name": "res_4096",
+      "category": "fig10_resolution",
+      "category_label": "Fig. 10 \u00b7 Mesh Resolution",
+      "label": "4,096 Vertices",
+      "file": "patches/res_4096.json",
+      "num_vertices": 4096,
+      "num_faces": 7938,
+      "k_in_mean": 0.001088,
+      "has_ref": true,
+      "ref_k_mean": 0.000214,
+      "ref_drop_pct": 80.36,
+      "ref_d_ha": 0.6455
+    },
+    {
+      "name": "hole_cad4",
+      "category": "fig11_hole",
+      "category_label": "Fig. 11 \u00b7 Interior Holes",
+      "label": "Quad CAD w/ Cutouts",
+      "file": "patches/hole_cad4.json",
+      "num_vertices": 1099,
+      "num_faces": 1903,
+      "k_in_mean": 0.004256,
+      "has_ref": true,
+      "ref_k_mean": 0.000966,
+      "ref_drop_pct": 77.3,
+      "ref_d_ha": 0.5306
+    },
+    {
+      "name": "hole_center",
+      "category": "fig11_hole",
+      "category_label": "Fig. 11 \u00b7 Interior Holes",
+      "label": "Central Circular Hole",
+      "file": "patches/hole_center.json",
+      "num_vertices": 794,
+      "num_faces": 1354,
+      "k_in_mean": 0.005253,
+      "has_ref": true,
+      "ref_k_mean": 0.000491,
+      "ref_drop_pct": 90.66,
+      "ref_d_ha": 0.6726
+    },
+    {
+      "name": "hole_array",
+      "category": "fig11_hole",
+      "category_label": "Fig. 11 \u00b7 Interior Holes",
+      "label": "3x3 Perforated Array",
+      "file": "patches/hole_array.json",
+      "num_vertices": 928,
+      "num_faces": 1517,
+      "k_in_mean": 0.004479,
+      "has_ref": true,
+      "ref_k_mean": 0.000481,
+      "ref_drop_pct": 89.26,
+      "ref_d_ha": 0.6276
+    },
+    {
+      "name": "hole_tog",
+      "category": "fig11_hole",
+      "category_label": "Fig. 11 \u00b7 Interior Holes",
+      "label": "TOG Multi-Hole Strip",
+      "file": "patches/hole_tog.json",
+      "num_vertices": 1048,
+      "num_faces": 1793,
+      "k_in_mean": 0.004206,
+      "has_ref": true,
+      "ref_k_mean": 0.000666,
+      "ref_drop_pct": 84.16,
+      "ref_d_ha": 0.6763
+    },
+    {
+      "name": "hole_chi",
+      "category": "fig11_hole",
+      "category_label": "Fig. 11 \u00b7 Interior Holes",
+      "label": "Complex Concave Cut",
+      "file": "patches/hole_chi.json",
+      "num_vertices": 984,
+      "num_faces": 1588,
+      "k_in_mean": 0.004705,
+      "has_ref": true,
+      "ref_k_mean": 0.0009,
+      "ref_drop_pct": 80.87,
+      "ref_d_ha": 0.6054
+    },
+    {
+      "name": "cyclide_uniform",
+      "category": "fig12_nonuniform",
+      "category_label": "Fig. 12 \u00b7 Non-Uniform Triangulation",
+      "label": "Dupin Cyclide (Uniform)",
+      "file": "patches/cyclide_uniform.json",
+      "num_vertices": 1082,
+      "num_faces": 2074,
+      "k_in_mean": 0.005783,
+      "has_ref": true,
+      "ref_k_mean": 0.003639,
+      "ref_drop_pct": 37.07,
+      "ref_d_ha": 0.9898
+    },
+    {
+      "name": "cyclide_nonuniform",
+      "category": "fig12_nonuniform",
+      "category_label": "Fig. 12 \u00b7 Non-Uniform Triangulation",
+      "label": "Dupin Cyclide (Non-Uniform)",
+      "file": "patches/cyclide_nonuniform.json",
+      "num_vertices": 1530,
+      "num_faces": 3024,
+      "k_in_mean": 0.002073,
+      "has_ref": true,
+      "ref_k_mean": 0.001923,
+      "ref_drop_pct": 7.26,
+      "ref_d_ha": 0.9197
+    },
+    {
+      "name": "noise_0_0",
+      "category": "fig13_noise",
+      "category_label": "Fig. 13 \u00b7 Gaussian Noise Stability",
+      "label": "Clean Patch (0.0%)",
+      "file": "patches/noise_0_0.json",
+      "num_vertices": 1043,
+      "num_faces": 1944,
+      "k_in_mean": 0.002093,
+      "has_ref": true,
+      "ref_k_mean": 0.000485,
+      "ref_drop_pct": 76.83,
+      "ref_d_ha": 0.574
+    },
+    {
+      "name": "noise_0_5",
+      "category": "fig13_noise",
+      "category_label": "Fig. 13 \u00b7 Gaussian Noise Stability",
+      "label": "Gaussian Noise 0.5%",
+      "file": "patches/noise_0_5.json",
+      "num_vertices": 1043,
+      "num_faces": 1944,
+      "k_in_mean": 0.039082,
+      "has_ref": true,
+      "ref_k_mean": 0.00054,
+      "ref_drop_pct": 98.62,
+      "ref_d_ha": 0.5947
+    },
+    {
+      "name": "noise_1_0",
+      "category": "fig13_noise",
+      "category_label": "Fig. 13 \u00b7 Gaussian Noise Stability",
+      "label": "Gaussian Noise 1.0%",
+      "file": "patches/noise_1_0.json",
+      "num_vertices": 1043,
+      "num_faces": 1944,
+      "k_in_mean": 0.164961,
+      "has_ref": true,
+      "ref_k_mean": 0.000649,
+      "ref_drop_pct": 99.61,
+      "ref_d_ha": 0.6741
+    },
+    {
+      "name": "noise_2_0",
+      "category": "fig13_noise",
+      "category_label": "Fig. 13 \u00b7 Gaussian Noise Stability",
+      "label": "Gaussian Noise 2.0%",
+      "file": "patches/noise_2_0.json",
+      "num_vertices": 1043,
+      "num_faces": 1944,
+      "k_in_mean": 0.62771,
+      "has_ref": true,
+      "ref_k_mean": 0.001226,
+      "ref_drop_pct": 99.8,
+      "ref_d_ha": 0.9412
+    }
+  ],
+  "models": [
+    {
+      "name": "bunny",
+      "title": "Stanford Bunny (Table 1)",
+      "file": "models/bunny.json",
+      "variants": {
+        "input": {
+          "N_P": 1,
+          "K_mean": 0.044412,
+          "K_max": 1.143877,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "seg_input": {
+          "N_P": 1,
+          "K_mean": 0.044412,
+          "K_max": 1.143877,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "ion2020": {
+          "N_P": 26,
+          "K_mean": 0.000117,
+          "K_max": 0.001262,
+          "d_Ha": 0.7988,
+          "d_H99": 1.6847
+        },
+        "zhao2022": {
+          "N_P": 20,
+          "K_mean": 4e-05,
+          "K_max": 0.000479,
+          "d_Ha": 0.8026,
+          "d_H99": 1.4496
+        },
+        "baseline": {
+          "N_P": 12,
+          "K_mean": 1.7e-05,
+          "K_max": 0.000383,
+          "d_Ha": 0.7295,
+          "d_H99": 1.2901
+        },
+        "ours_before_merge": {
+          "N_P": 19,
+          "K_mean": 8.5e-05,
+          "K_max": 0.000496,
+          "d_Ha": 0.3779,
+          "d_H99": 1.0887
+        },
+        "ours_final": {
+          "N_P": 6,
+          "K_mean": 8.5e-05,
+          "K_max": 0.000499,
+          "d_Ha": 0.3817,
+          "d_H99": 1.0874
+        }
+      }
+    },
+    {
+      "name": "dog",
+      "title": "Dog Sculpture (Table 1)",
+      "file": "models/dog.json",
+      "variants": {
+        "input": {
+          "N_P": 1,
+          "K_mean": 0.061089,
+          "K_max": 1.350601,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "seg_input": {
+          "N_P": 1,
+          "K_mean": 0.061089,
+          "K_max": 1.350602,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "ion2020": {
+          "N_P": 25,
+          "K_mean": 1e-06,
+          "K_max": 0.000626,
+          "d_Ha": 0.8877,
+          "d_H99": 1.8977
+        },
+        "zhao2022": {
+          "N_P": 18,
+          "K_mean": 4e-05,
+          "K_max": 0.000438,
+          "d_Ha": 0.7082,
+          "d_H99": 1.7439
+        },
+        "baseline": {
+          "N_P": 18,
+          "K_mean": 3e-05,
+          "K_max": 0.000407,
+          "d_Ha": 0.8432,
+          "d_H99": 1.3918
+        },
+        "ours_before_merge": {
+          "N_P": 21,
+          "K_mean": 9.5e-05,
+          "K_max": 0.000494,
+          "d_Ha": 0.4839,
+          "d_H99": 1.4084
+        },
+        "ours_final": {
+          "N_P": 10,
+          "K_mean": 9.3e-05,
+          "K_max": 0.000494,
+          "d_Ha": 0.4853,
+          "d_H99": 1.4084
+        }
+      }
+    },
+    {
+      "name": "kitten",
+      "title": "Kitten Sculpture (Table 1)",
+      "file": "models/kitten.json",
+      "variants": {
+        "input": {
+          "N_P": 1,
+          "K_mean": 0.01181,
+          "K_max": 0.25042,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "seg_input": {
+          "N_P": 1,
+          "K_mean": 0.01181,
+          "K_max": 0.250421,
+          "d_Ha": 0.0,
+          "d_H99": 0.0
+        },
+        "baseline": {
+          "N_P": 20,
+          "K_mean": 3.8e-05,
+          "K_max": 0.000432,
+          "d_Ha": 0.5543,
+          "d_H99": 1.3964
+        },
+        "ours_before_merge": {
+          "N_P": 26,
+          "K_mean": 0.000119,
+          "K_max": 0.000533,
+          "d_Ha": 0.3164,
+          "d_H99": 0.9366
+        },
+        "ours_final": {
+          "N_P": 11,
+          "K_mean": 0.000119,
+          "K_max": 0.005342,
+          "d_Ha": 0.3233,
+          "d_H99": 0.9442
+        }
+      }
+    }
+  ]
+}

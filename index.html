@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-DevNet | Interactive Design of Developable Surfaces by Patch-based Learning (CAD 2025)</title>
+  <meta name="description" content="Official interactive 3D showcase and project page for 'Interactive Design of Developable Surfaces by Patch-based Learning' (Computer-Aided Design 2025)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script>
+    window.IDEVNET_STUDIO_CONFIG = {
+      assetsBase: "./assets/studio",
+      modelsBase: "./assets/models",
+      fallbackModelsBase: "https://huggingface.co/Chao-Yun/I-DevNet/resolve/main",
+      hasLocalBackend: false
+    };
+  </script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">I-DevNet</span>
+        <span class="brand-sub">CAD 2025</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#overview">Overview</a>
+        <a href="#studio">3D Patch Sculptor</a>
+        <a href="#models-3d">3D Models &amp; Table 1</a>
+        <a href="#patches-3d">29-Patch 3D Gallery</a>
+        <a href="#videos">Video Demos</a>
+        <a href="#fabrication">Papercraft</a>
+        <a href="#method">Method</a>
+        <a href="#code">Code &amp; Data</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="venue-pill">
+          <span class="dot"></span>
+          <span>Computer-Aided Design (CAD) &middot; Vol. 103970, 2025</span>
+        </div>
+
+        <h1 class="hero-title">
+          Interactive Design of Developable Surfaces<br />by Patch-based Learning
+        </h1>
+
+        <div class="authors">
+          <span>Chaoyun Wang<sup>1</sup></span>
+          <span>Jianlei Wang<sup>1</sup></span>
+          <span>Chengcheng Tang<sup>2</sup></span>
+          <span>Nanning Zheng<sup>1</sup></span>
+          <span>Caigui Jiang<sup>1*</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>Xi&rsquo;an Jiaotong University</span>
+          <span>&middot;</span>
+          <span><sup>2</sup>Meta Reality Labs</span>
+          <span>&middot;</span>
+          <span><sup>*</sup>Corresponding Author</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#studio">
+            Launch 3D Patch Sculptor
+          </a>
+          <a class="btn btn-outline" href="#models-3d">
+            Compare 3D Models
+          </a>
+          <a class="btn btn-outline" href="https://www.sciencedirect.com/science/article/pii/S0010448525001319" target="_blank" rel="noopener">
+            Paper (CAD 2025)
+          </a>
+          <a class="btn btn-outline" href="https://github.com/chaoyunwang/I-DevNet" target="_blank" rel="noopener">
+            GitHub Code
+          </a>
+          <a class="btn btn-outline" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">
+            Models &amp; Datasets (HF)
+          </a>
+          <button class="btn btn-ghost" type="button" data-copy-target="bibtex-main">
+            Copy BibTeX
+          </button>
+        </div>
+
+        <figure class="teaser-card">
+          <img src="assets/figures/teaser.jpg" alt="I-DevNet Teaser: real-time patch drag design, interactive segmentation optimization, and physical papercraft models" class="zoomable" />
+          <figcaption>
+            <strong>Overview:</strong> (a) Real-time drag-and-drop patch developability design; (b) human-in-the-loop piecewise developable approximation; (c) physical cardstock papercraft models unfolded from zero-distortion patches.
+          </figcaption>
+        </figure>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-val">29 Interactive</span>
+            <span class="kpi-lbl">Presets + Custom .OBJ ONNX Sculpting</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">0.32%&ndash;0.49%</span>
+            <span class="kpi-lbl">Mean Bilateral Hausdorff Distance d<sub>H-a</sub></span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">6 / 10 / 11</span>
+            <span class="kpi-lbl">Fewer Final Patches (Bunny / Dog / Kitten)</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">97.2%&ndash;100%</span>
+            <span class="kpi-lbl">Developable Interior Vertices (&le;5&times;10<sup>-4</sup> rad)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 00 / Abstract & 15-Second Core Pipeline Intuition -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">00 / Abstract &amp; Core Intuition</span>
+          <h2>Decoupling Neural Developability from Arbitrary Mesh Topology</h2>
+          <p class="section-desc">How a lightweight CNN learns developable geometry once on canonical <code>64&times;64</code> masked grids and generalizes seamlessly to unseen CAD patches, interior holes, noisy scans, and multi-patch models.</p>
+        </div>
+
+        <div class="abstract-grid">
+          <div class="card abstract-body">
+            <p>
+              Designing developable surfaces interactively requires both near-zero Gaussian curvature (for distortion-free cardstock fabrication) and instantaneous feedback during user editing. Classical spline strips and per-mesh variational solvers either constrain boundary shapes or stall at second-level iteration times when topology, mesh density, or holes change.
+            </p>
+            <p>
+              <strong>I-DevNet</strong> bridges irregular triangle meshes and regular deep learning: any input surface patch is parameterized with angle-preserving LSCM UV coordinates and resampled onto a normalized <code>64&times;64&times;4</code> <strong>Masked Geometry Image</strong> <code>(x, y, z, mask)</code>. A two-stage coarse-to-fine <code>ResUNet</code> optimized with masked local-neighborhood proximity and 7-point hexagonal angle-deficit curvature loss drives Gaussian curvature toward zero in milliseconds, after which cached barycentric inverse sampling reconstructs the edited 3D mesh in real time.
+            </p>
+            <div class="abstract-links">
+              <a class="pill-btn active" href="#studio">Try Live 3D Sculptor &darr;</a>
+              <a class="pill-btn" href="#method">Loss Equations &amp; Architecture &darr;</a>
+              <a class="pill-btn" href="#code">3-Tier Training &amp; Reproducibility &darr;</a>
+            </div>
+          </div>
+
+          <div class="highlights-col">
+            <div class="card highlight-item">
+              <span class="hi-num">STEP 01 &middot; REPRESENTATION</span>
+              <h3>LSCM UV &rarr; 64&times;64 Masked Geo-Image</h3>
+              <p>Bidirectional barycentric sampling maps arbitrary boundaries, interior holes, and non-uniform meshes onto a canonical CNN grid.</p>
+            </div>
+            <div class="card highlight-item">
+              <span class="hi-num">STEP 02 &middot; NEURAL SOLVER (~50 ms)</span>
+              <h3>Coarse-to-Fine ResUNet (<code>nb=4</code>)</h3>
+              <p>Sliding-window proximity allows tangential drift to unfold curvature without shrinking boundaries under eroded <code>|2&pi; &minus; &Sigma;&theta;|</code> supervision.</p>
+            </div>
+            <div class="card highlight-item">
+              <span class="hi-num">STEP 03 &middot; REFINEMENT &amp; FABRICATION</span>
+              <h3>Slit / Interior L-BFGS-B &rarr; A4 Nets</h3>
+              <p>Two-stage analytical-gradient refinement locks 97%&ndash;100% interior vertices below <code>5&times;10<sup>-4</sup> rad</code> for direct cardstock cutting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Workbench 1: Live ONNX Patch Sculptor -->
+    <section class="section section-alt" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 / Workbench A &middot; Real-Time ONNX Patch Designer</span>
+          <h2>Interactive Side-by-Side Lattice Cage Sculpting &amp; Masked Geometry Image</h2>
+          <p class="section-desc">Drag any blue control node of the PCA-aligned <strong>3D Lattice Cage</strong> on the <strong>Input</strong> surface (left), click a quick FFD pose or <strong>Fig. 7 Cage Demo</strong>, or drop your own <code>.obj</code>. Our <code>coarse_model.onnx</code> + <code>fine_model.onnx</code> networks restore developability in WebAssembly at real-time speed.</p>
+          <p class="mobile-studio-tip">Tip: On desktop browsers, drag any blue 3D lattice handle directly on the left viewport for live freeform sculpting, or tap the quick FFD poses below.</p>
+        </div>
+
+        <div id="idevnet-patch-studio" class="studio-shell">
+          <aside class="card studio-panel studio-panel-compact">
+            <div id="studio-status" class="studio-status-box">Initializing ONNX 3D Studio...</div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="studio-patch-select">29 Preset &amp; Paper Patches</label>
+              <select id="studio-patch-select">
+                <optgroup label="Core Interactive Presets">
+                  <option value="patch_811v">Freeform Saddle (811v)</option>
+                  <option value="cad_patch">CAD Double-Curved Panel</option>
+                  <option value="cad_hole">CAD Panel w/ Cutout Hole</option>
+                  <option value="piece_1">Curved Shell Strip</option>
+                </optgroup>
+                <optgroup label="Fig. 8 · Smooth Freeform">
+                  <option value="smooth_1">Smooth Wave I</option>
+                  <option value="smooth_2">Smooth Saddle II</option>
+                  <option value="smooth_3">Smooth Ridge III</option>
+                  <option value="smooth_4">Smooth Twist IV</option>
+                  <option value="smooth_5">Smooth Freeform V</option>
+                </optgroup>
+                <optgroup label="Fig. 9 · Model Components">
+                  <option value="bunny_part1">Bunny Head Shell</option>
+                  <option value="bunny_part3">Bunny Body Shell</option>
+                  <option value="rabbit_1">Rabbit Back Patch</option>
+                  <option value="rabbit_2">Rabbit Ear Patch</option>
+                  <option value="einstein">Einstein Bust Patch</option>
+                </optgroup>
+                <optgroup label="Fig. 10 · Mesh Resolution">
+                  <option value="res_500">500 Vertices</option>
+                  <option value="res_1000">1,000 Vertices</option>
+                  <option value="res_2000">2,000 Vertices</option>
+                  <option value="res_4096">4,096 Vertices</option>
+                </optgroup>
+                <optgroup label="Fig. 11 · Interior Holes">
+                  <option value="hole_cad4">Quad CAD w/ Cutouts</option>
+                  <option value="hole_center">Central Circular Hole</option>
+                  <option value="hole_array">3x3 Perforated Array</option>
+                  <option value="hole_tog">TOG Multi-Hole Strip</option>
+                  <option value="hole_chi">Complex Concave Cut</option>
+                </optgroup>
+                <optgroup label="Fig. 12 · Non-Uniform Triangulation">
+                  <option value="cyclide_uniform">Dupin Cyclide (Uniform)</option>
+                  <option value="cyclide_nonuniform">Dupin Cyclide (Non-Uniform)</option>
+                </optgroup>
+                <optgroup label="Fig. 13 · Gaussian Noise">
+                  <option value="noise_0_0">Clean Patch (0.0%)</option>
+                  <option value="noise_0_5">Gaussian Noise 0.5%</option>
+                  <option value="noise_1_0">Gaussian Noise 1.0%</option>
+                  <option value="noise_2_0">Gaussian Noise 2.0%</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>3D Lattice Cage (FFD)</span></div>
+              <div class="studio-btn-row-2">
+                <button type="button" class="pill-btn active" data-cage-mode="2x2x2">2&times;2&times;2 Box</button>
+                <button type="button" class="pill-btn" data-cage-mode="3x3x2">3&times;3&times;2 Curved</button>
+              </div>
+              <div class="studio-btn-row-3">
+                <button type="button" class="pill-btn" data-cage-pose="corner">Corner Pull</button>
+                <button type="button" class="pill-btn" data-cage-pose="saddle">Saddle Warp</button>
+                <button type="button" class="pill-btn" data-cage-pose="twist">Helical Twist</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Output Method (Right Viewport)</span></div>
+              <div class="studio-btn-row-4">
+                <button type="button" class="pill-btn active" data-output-mode="onnx2">ONNX C+Fine</button>
+                <button type="button" class="pill-btn" data-output-mode="onnx1">ONNX Coarse</button>
+                <button type="button" class="pill-btn hidden" data-output-mode="ref">Stage 2 Ref</button>
+                <button type="button" class="pill-btn" data-output-mode="raw">Raw Input</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Surface Shading</span></div>
+              <div class="studio-btn-row-4">
+                <button type="button" class="pill-btn active" data-patch-shading="steel">CAD Steel</button>
+                <button type="button" class="pill-btn" data-patch-shading="curvature">Signed K (bwr)</button>
+                <button type="button" class="pill-btn" data-patch-shading="zebra">Zebra Rulings</button>
+                <button type="button" class="pill-btn" data-patch-shading="clay">PBR Clay</button>
+              </div>
+            </div>
+
+            <details class="ctrl-advanced">
+              <summary class="ctrl-advanced-summary">Advanced: Sliders, Custom .OBJ &amp; Overlays</summary>
+              <div class="ctrl-advanced-body">
+                <div class="ctrl-group">
+                  <label class="ctrl-label" for="studio-obj-upload">Upload or Drag Custom .OBJ</label>
+                  <input id="studio-obj-upload" type="file" accept=".obj" class="file-btn" />
+                </div>
+
+                <div class="slider-grid-2">
+                  <div class="slider-cell">
+                    <div class="ctrl-label"><span>Arch / Bend</span><span id="val-bend">0.00</span></div>
+                    <input id="slider-bend" type="range" min="-1" max="1" step="0.02" value="0" />
+                  </div>
+                  <div class="slider-cell">
+                    <div class="ctrl-label"><span>Twist</span><span id="val-twist">0.00</span></div>
+                    <input id="slider-twist" type="range" min="-1" max="1" step="0.02" value="0" />
+                  </div>
+                  <div class="slider-cell">
+                    <div class="ctrl-label"><span>Saddle</span><span id="val-saddle">0.00</span></div>
+                    <input id="slider-saddle" type="range" min="-1" max="1" step="0.02" value="0" />
+                  </div>
+                  <div class="slider-cell">
+                    <div class="ctrl-label"><span>Noise</span><span id="val-noise">0.0%</span></div>
+                    <input id="slider-noise" type="range" min="0" max="2.0" step="0.1" value="0" />
+                  </div>
+                </div>
+
+                <div class="chk-grid">
+                  <label class="chk-row"><input id="chk-handles" type="checkbox" checked /> 3D Lattice Control Cage (Left)</label>
+                  <label class="chk-row"><input id="chk-ghost" type="checkbox" /> Input Wireframe Ghost (Right)</label>
+                  <label class="chk-row"><input id="chk-patch-wire" type="checkbox" /> Extra Triangle Edges</label>
+                </div>
+              </div>
+            </details>
+
+            <div class="geo-preview-box">
+              <div class="geo-preview-head">
+                <span>64&times;64 Masked Geometry Image</span>
+                <span>In &nbsp;|&nbsp; Out</span>
+              </div>
+              <canvas id="geo-image-canvas" width="132" height="64"></canvas>
+            </div>
+
+            <button id="btn-reset-patch" type="button" class="pill-btn">Reset Cage &amp; Deformation</button>
+            <div class="studio-btn-row-2">
+              <button id="btn-export-input-obj" type="button" class="pill-btn">Download Input .OBJ</button>
+              <button id="btn-export-obj" type="button" class="pill-btn active">Download Output .OBJ</button>
+            </div>
+          </aside>
+
+          <div class="card studio-viewport-card">
+            <div class="studio-toolbar">
+              <div class="studio-toolbar-group">
+                <button type="button" class="pill-btn active" data-patch-view="split">Side-by-Side (Input | Output)</button>
+                <button type="button" class="pill-btn" data-patch-view="single">Single Output Focus</button>
+                <button id="btn-sculpt-demo" type="button" class="pill-btn btn-demo-accent">Fig. 7 Cage Demo</button>
+              </div>
+              <div class="studio-toolbar-group">
+                <button id="btn-patch-theme" type="button" class="pill-btn">Dark CAD</button>
+                <button id="btn-patch-autorotate" type="button" class="pill-btn">Auto-Rotate</button>
+                <button id="btn-patch-reset-cam" type="button" class="pill-btn">Reset View</button>
+              </div>
+            </div>
+
+            <div id="patch-canvas-wrap" class="canvas-wrap">
+              <div id="vp-divider" class="vp-divider" aria-hidden="true"></div>
+              <span id="vp-badge-left" class="vp-badge vp-badge-left">INPUT</span>
+              <span id="vp-badge-right" class="vp-badge vp-badge-right">ONNX OUTPUT</span>
+            </div>
+
+            <div id="studio-legend-patch" class="studio-legend"></div>
+
+            <div class="hud-bar">
+              <div class="hud-item"><span>Gaussian |K|_mean (In &rarr; Out)</span><strong id="hud-kmean">&mdash;</strong></div>
+              <div class="hud-item"><span>Output K_max</span><strong id="hud-kmax">&mdash;</strong></div>
+              <div class="hud-item"><span>Mean Shift d_Ha</span><strong id="hud-dha">&mdash;</strong></div>
+              <div class="hud-item"><span>Inference</span><strong id="hud-latency">&mdash;</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Workbench 2: Full 3D Model Comparator & Clickable Table 1 -->
+    <section class="section" id="models-3d">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 / Workbench B &middot; Segmented Full-Model Explorer</span>
+          <h2>Interactive 3D Model Comparisons, Pipeline Stages &amp; Table 1</h2>
+          <p class="section-desc">Inspect smooth PBR multi-patch approximations across <strong>Bunny</strong>, <strong>Dog</strong>, and <strong>Kitten</strong>. Scrub our 4-stage pipeline, explode shells apart, or click any row in <strong>Table 1</strong> below to load that ICP-aligned baseline directly in 3D.</p>
+        </div>
+
+        <div class="model-compare-stack">
+          <div id="idevnet-model-studio" class="studio-shell">
+            <aside class="card studio-panel">
+              <div id="model-status" class="studio-status-box">Loading 3D Model Comparator...</div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>3D Model (Table 1)</span></div>
+                <div class="studio-btn-row-3">
+                  <button type="button" class="pill-btn active" data-model-name="bunny">Bunny</button>
+                  <button type="button" class="pill-btn" data-model-name="dog">Dog</button>
+                  <button type="button" class="pill-btn" data-model-name="kitten">Kitten</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>4-Stage Pipeline Scrubber</span></div>
+                <div class="studio-btn-row-4">
+                  <button type="button" class="pill-btn" data-stage-step="0">1. Input &rarr; Seams</button>
+                  <button type="button" class="pill-btn" data-stage-step="1">2. Seams &rarr; Opt</button>
+                  <button type="button" class="pill-btn" data-stage-step="2">3. Merge &amp; Refine</button>
+                  <button type="button" class="pill-btn active" data-stage-step="3">4. End-to-End</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Left Viewport (Reference / Baseline)</span></div>
+                <div class="studio-btn-flex">
+                  <button type="button" class="pill-btn active" data-model-left="input">Input</button>
+                  <button type="button" class="pill-btn" data-model-left="seg_input">Seg Seams</button>
+                  <button type="button" class="pill-btn" data-model-left="ion2020">Ion 2020</button>
+                  <button type="button" class="pill-btn" data-model-left="zhao2022">Zhao 2022</button>
+                  <button type="button" class="pill-btn" data-model-left="baseline">Zhao 2023</button>
+                  <button type="button" class="pill-btn" data-model-left="ours_before_merge">Pre-Merge</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Right Viewport (Target)</span></div>
+                <div class="studio-btn-row-2">
+                  <button type="button" class="pill-btn active" data-model-right="ours_final">Ours (Final)</button>
+                  <button type="button" class="pill-btn" data-model-right="ours_before_merge">Ours Pre-Merge</button>
+                  <button type="button" class="pill-btn" data-model-right="baseline">Zhao 2023/22</button>
+                  <button type="button" class="pill-btn" data-model-right="seg_input">Seg Seams</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>3D Visualization Mode</span></div>
+                <div class="studio-btn-row-2">
+                  <button type="button" class="pill-btn active" data-model-shading="patches">Patch Colors</button>
+                  <button type="button" class="pill-btn" data-model-shading="curvature">Signed K (bwr)</button>
+                  <button type="button" class="pill-btn" data-model-shading="hausdorff">Hausdorff Err</button>
+                  <button type="button" class="pill-btn" data-model-shading="clay">PBR Clay</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Explode Patches</span><span id="val-explode">0%</span></div>
+                <input id="slider-explode" type="range" min="0" max="100" step="2" value="0" />
+              </div>
+
+              <label class="chk-row"><input id="chk-seams" type="checkbox" checked /> Show Patch Crease Seams</label>
+              <label class="chk-row"><input id="chk-model-wire" type="checkbox" /> Mesh Triangle Wireframe</label>
+
+              <div class="studio-btn-row-2">
+                <button id="btn-model-export-left" type="button" class="pill-btn">Left .OBJ</button>
+                <button id="btn-model-export-right" type="button" class="pill-btn active">Right .OBJ</button>
+              </div>
+            </aside>
+
+            <div class="card studio-viewport-card">
+              <div class="studio-toolbar">
+                <div class="studio-toolbar-group">
+                  <button type="button" class="pill-btn active" data-model-view="split">Side-by-Side (Left | Right)</button>
+                  <button type="button" class="pill-btn" data-model-view="single">Single Target Focus</button>
+                </div>
+                <div class="studio-toolbar-group">
+                  <button id="btn-model-theme" type="button" class="pill-btn">Dark CAD</button>
+                  <button id="btn-model-autorotate" type="button" class="pill-btn">Auto-Rotate</button>
+                  <button id="btn-model-reset-cam" type="button" class="pill-btn">Reset View</button>
+                </div>
+              </div>
+
+              <div id="model-canvas-wrap" class="canvas-wrap">
+                <div id="model-vp-divider" class="vp-divider" aria-hidden="true"></div>
+                <span id="model-badge-left" class="vp-badge vp-badge-left">INPUT MESH</span>
+                <span id="model-badge-right" class="vp-badge vp-badge-right">OURS (CAD 2025)</span>
+              </div>
+
+              <div id="studio-legend-model" class="studio-legend"></div>
+
+              <div class="hud-bar">
+                <div class="hud-item"><span>Patches (Left &rarr; Right)</span><strong id="hud-model-np">&mdash;</strong></div>
+                <div class="hud-item"><span>K_mean (Left &rarr; Right)</span><strong id="hud-model-kmean">&mdash;</strong></div>
+                <div class="hud-item"><span>Right K_max</span><strong id="hud-model-kmax">&mdash;</strong></div>
+                <div class="hud-item"><span>Right Hausdorff d_Ha</span><strong id="hud-model-dha">&mdash;</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clickable Table 1 + High-Res Studio Render Slider -->
+          <div class="model-table-grid">
+            <div class="table-card card">
+              <h3>Table 1: Quantitative Comparison (Click Any Row to Compare in 3D &uarr;)</h3>
+              <div class="table-scroll">
+                <table id="table1-interactive" class="metrics-table">
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th>Method</th>
+                      <th><em>N<sub>P</sub></em></th>
+                      <th><em>d<sub>H-a</sub></em> (%)</th>
+                      <th><em>d<sub>H-99</sub></em> (%)</th>
+                      <th>|<em>K</em>|<sub>mean</sub> (rad)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-t1-model="bunny" data-t1-left="ion2020" data-t1-right="ours_final"><td>Bunny</td><td>Ion et al. (2020)</td><td>26</td><td>0.799</td><td>1.685</td><td>0.000117</td></tr>
+                    <tr data-t1-model="bunny" data-t1-left="zhao2022" data-t1-right="ours_final"><td>Bunny</td><td>Zhao et al. (2022)</td><td>20</td><td>0.803</td><td>1.450</td><td>0.000040</td></tr>
+                    <tr data-t1-model="bunny" data-t1-left="baseline" data-t1-right="ours_final"><td>Bunny</td><td>Zhao et al. (2023)</td><td>12</td><td>0.729</td><td>1.290</td><td>0.000017</td></tr>
+                    <tr class="row-ours" data-t1-model="bunny" data-t1-left="input" data-t1-right="ours_final"><td><strong>Bunny</strong></td><td><strong>Ours (Final)</strong></td><td><strong>6</strong></td><td><strong>0.382</strong></td><td><strong>1.087</strong></td><td>0.000085</td></tr>
+                    <tr class="row-sep"><td colspan="6"></td></tr>
+                    <tr data-t1-model="dog" data-t1-left="ion2020" data-t1-right="ours_final"><td>Dog</td><td>Ion et al. (2020)</td><td>25</td><td>0.888</td><td>1.898</td><td>0.000001</td></tr>
+                    <tr data-t1-model="dog" data-t1-left="zhao2022" data-t1-right="ours_final"><td>Dog</td><td>Zhao et al. (2022)</td><td>18</td><td>0.708</td><td>1.744</td><td>0.000040</td></tr>
+                    <tr data-t1-model="dog" data-t1-left="baseline" data-t1-right="ours_final"><td>Dog</td><td>Zhao et al. (2023)</td><td>18</td><td>0.843</td><td>1.392</td><td>0.000030</td></tr>
+                    <tr class="row-ours" data-t1-model="dog" data-t1-left="input" data-t1-right="ours_final"><td><strong>Dog</strong></td><td><strong>Ours (Final)</strong></td><td><strong>10</strong></td><td><strong>0.485</strong></td><td><strong>1.408</strong></td><td>0.000093</td></tr>
+                    <tr class="row-sep"><td colspan="6"></td></tr>
+                    <tr data-t1-model="kitten" data-t1-left="baseline" data-t1-right="ours_final"><td>Kitten</td><td>Zhao et al. (2022)</td><td>20</td><td>0.554</td><td>1.396</td><td>0.000038</td></tr>
+                    <tr class="row-ours" data-t1-model="kitten" data-t1-left="input" data-t1-right="ours_final"><td><strong>Kitten</strong></td><td><strong>Ours (Final)</strong></td><td><strong>11</strong></td><td><strong>0.323</strong></td><td><strong>0.944</strong></td><td>0.000119</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Tip: click any row above to load that ICP-aligned baseline alongside Ours in the live 3D comparator. Reproduced via <code>scripts/reproduce_table1.py</code>.</p>
+            </div>
+
+            <div class="slider-card card">
+              <div class="slider-header">
+                <div class="model-pills">
+                  <button class="pill-btn active" type="button" data-slider-model="bunny">Bunny</button>
+                  <button class="pill-btn" type="button" data-slider-model="dog">Dog</button>
+                  <button class="pill-btn" type="button" data-slider-model="kitten">Kitten</button>
+                </div>
+                <span class="slider-stat" id="slider-stat">Ours: 6 patches, d<sub>H-a</sub> = 0.382% | Zhao2023: 11 patches (paper), 0.729%</span>
+              </div>
+
+              <div class="ba-wrapper" id="ba-wrapper">
+                <img id="ba-after" src="assets/renders/bunny_ours_final.png" alt="Ours final result" class="ba-img" draggable="false" />
+                <div class="ba-before-clip" id="ba-before-clip">
+                  <img id="ba-before" src="assets/renders/bunny_zhao2023.png" alt="Zhao et al. 2023 result" class="ba-img" draggable="false" />
+                </div>
+                <div class="ba-divider" id="ba-divider">
+                  <div class="ba-handle" aria-hidden="true">&#8596;</div>
+                </div>
+                <span class="ba-tag ba-tag-left">Zhao et al. (2023)</span>
+                <span class="ba-tag ba-tag-right">Ours (Final)</span>
+              </div>
+              <input id="ba-range" type="range" min="0" max="100" value="50" class="ba-range" aria-label="Before and after comparison percentage" />
+            </div>
+          </div>
+
+          <details class="card paper-fig-toggle">
+            <summary class="collapsible-summary">Expand Paper Composite Figures (Figs. 5, 15&ndash;17, App. Figs. 20&ndash;24)</summary>
+            <div style="padding:0 18px 18px;">
+              <div class="subgallery-tabs">
+                <button class="tab-btn active" type="button" data-mfig="compare_other">All Models Overview (Fig. 17)</button>
+                <button class="tab-btn" type="button" data-mfig="dog_process">Dog Stages (Fig. 15)</button>
+                <button class="tab-btn" type="button" data-mfig="plot_opt">Stage Curves (Fig. 16)</button>
+                <button class="tab-btn" type="button" data-mfig="metric_hausdorff">Hausdorff Metric (Fig. 5)</button>
+                <button class="tab-btn" type="button" data-mfig="bunny_process">Bunny Stages (App. Fig. 20)</button>
+                <button class="tab-btn" type="button" data-mfig="kitten_process">Kitten Stages (App. Fig. 21)</button>
+                <button class="tab-btn" type="button" data-mfig="haus_app">Hausdorff Maps (Figs. 22&ndash;24)</button>
+              </div>
+              <div class="subgallery-body">
+                <img id="mfig-img" src="assets/figures/compare_other.jpg" alt="Model comparison figure" class="zoomable" />
+                <div id="mfig-triple" class="triple-grid hidden">
+                  <img src="assets/figures/bunny_compare_hausdorff.jpg" alt="Bunny Hausdorff comparison (App. Fig. 22)" class="zoomable" />
+                  <img src="assets/figures/dog_compare_hausdorff.jpg" alt="Dog Hausdorff comparison (App. Fig. 23)" class="zoomable" />
+                  <img src="assets/figures/kitten_compare_hausdorff.jpg" alt="Kitten Hausdorff comparison (App. Fig. 24)" class="zoomable" />
+                </div>
+                <p id="mfig-cap" class="sub-cap">Visual comparison against Ion et al. (2020), Zhao et al. (2022), and Zhao et al. (2023) on Bunny, Dog, and Kitten.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Interactive 29-Patch Showcase (All 25 Section 4.2 + 4 Core Patches) -->
+    <section class="section section-alt" id="patches-3d">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 / Interactive Patch Benchmarks (Figs. 8&ndash;13)</span>
+          <h2>Explore All 29 Benchmark Patches Directly in 3D</h2>
+          <p class="section-desc">Instead of only static figures, every benchmark patch from Section 4.2 is live and interactive. Click any card below to load that exact patch into Workbench A above to orbit, toggle <strong>ONNX C+Fine</strong> vs <strong>Stage 2 Ref</strong>, or sculpt it in real time.</p>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <div id="patches-cat-tabs" class="patch-tabs"></div>
+          <div id="patches-gallery-grid" class="patches-gallery-grid"></div>
+        </div>
+
+        <details class="card paper-fig-toggle">
+          <summary class="collapsible-summary">Expand Published Paper Patch Figure Plates (Figs. 7&ndash;13 &amp; App. Fig. 19)</summary>
+          <div style="padding:0 18px 18px;">
+            <div class="patch-tabs">
+              <button class="tab-btn active" type="button" data-pfig="drag">Drag Sequence (Fig. 7)</button>
+              <button class="tab-btn" type="button" data-pfig="smooth">Smooth Patches (Fig. 8)</button>
+              <button class="tab-btn" type="button" data-pfig="model">Model Patches (Fig. 9)</button>
+              <button class="tab-btn" type="button" data-pfig="resolution">Mesh Resolution (Fig. 10)</button>
+              <button class="tab-btn" type="button" data-pfig="hole">Holes &amp; Cuts (Fig. 11)</button>
+              <button class="tab-btn" type="button" data-pfig="nonuniform">Non-Uniform (Fig. 12)</button>
+              <button class="tab-btn" type="button" data-pfig="noise">Noise N(0.5&ndash;2.0) (Fig. 13)</button>
+              <button class="tab-btn" type="button" data-pfig="gridres">Grid 32/64/128 (Fig. 19)</button>
+            </div>
+            <div class="patch-display">
+              <img id="pfig-img" src="assets/figures/drag_patch.jpg" alt="Patch evaluation figure" class="zoomable" />
+              <p id="pfig-cap" class="sub-cap">Fig. 7: Real-time drag-and-drop sequence preserving developability across four continuous control-point deformations.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 04 / Video Demonstrations -->
+    <section class="section" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">04 / Video Demonstrations</span>
+          <h2>Interactive Workflows &amp; Physical Turntables</h2>
+          <p class="section-desc">Captured from our Blender 3.6&ndash;5.x interactive addon, turntable comparisons, and physical papercraft builds.</p>
+        </div>
+
+        <div class="video-shell card">
+          <div class="video-tabs" role="tablist" aria-label="Demo videos">
+            <button class="tab-btn active" type="button" data-video="full">0. Full Supplemental Video</button>
+            <button class="tab-btn" type="button" data-video="drag">1. Real-Time Drag Design</button>
+            <button class="tab-btn" type="button" data-video="cut">2. Interactive Seam Cutting</button>
+            <button class="tab-btn" type="button" data-video="compare">3. 360&deg; Model Comparisons</button>
+            <button class="tab-btn" type="button" data-video="craft">4. Physical Papercraft Making</button>
+          </div>
+
+          <div class="video-stage">
+            <video id="demo-video" controls playsinline preload="metadata" poster="assets/videos/full_paper_demo_poster.jpg">
+              <source id="demo-video-src" src="assets/videos/full_paper_demo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+
+          <div class="video-meta">
+            <h3 id="video-title">Full CAD 2025 Supplemental Video Walkthrough</h3>
+            <p id="video-desc">Complete narrated paper video showcasing patch developability formulation, live interactive Blender drag design, human-in-the-loop seam cutting, quantitative comparisons, and real cardstock fabrication.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Physical Fabrication -->
+    <section class="section section-alt" id="fabrication">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">05 / Physical Fabrication</span>
+          <h2>Unfolding, A4 Papercraft &amp; Real Cardstock Models (Figs. 14 &amp; 18)</h2>
+        </div>
+
+        <div class="real-grid">
+          <figure class="card real-card">
+            <video controls playsinline muted loop preload="metadata" poster="assets/videos/real_bunny_360_poster.jpg">
+              <source src="assets/videos/real_bunny_360.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>Bunny Cardstock 360&deg;:</strong> 6 developable patches folded and assembled from A4 templates.</figcaption>
+          </figure>
+          <figure class="card real-card">
+            <video controls playsinline muted loop preload="metadata" poster="assets/videos/real_dog_360_poster.jpg">
+              <source src="assets/videos/real_dog_360.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>Dog Cardstock 360&deg;:</strong> 10 developable shells with sharp crease fidelity (d<sub>H-a</sub> = 0.485%).</figcaption>
+          </figure>
+          <figure class="card real-card">
+            <video controls playsinline muted loop preload="metadata" poster="assets/videos/real_kitten_360_poster.jpg">
+              <source src="assets/videos/real_kitten_360.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>Kitten Cardstock 360&deg;:</strong> 11 developable shells assembled from unfolded PDF nets.</figcaption>
+          </figure>
+        </div>
+
+        <div class="fab-grid" style="margin-top:20px;">
+          <figure class="card fab-card">
+            <img src="assets/figures/optimization_process_pencil.jpg" alt="Interactive pencil seam cutting and segmentation refinement" class="zoomable" />
+            <figcaption><strong>Interactive Seam Cutting (Fig. 14):</strong> Users mark or sketch Annotate seams directly on the mesh to guide piecewise patch decomposition.</figcaption>
+          </figure>
+          <figure class="card fab-card">
+            <img src="assets/figures/bunny_dog_kitten_making.jpg" alt="Physical papercraft assembly process for Bunny, Dog, and Kitten" class="zoomable" />
+            <figcaption><strong>Papercraft Fabrication (Fig. 18):</strong> Pure-Python isometric flattening packs zero-distortion UV patterns with seam labels onto printable A4 PDF sheets.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Method Overview -->
+    <section class="section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">06 / Methodology &amp; Key Formulations</span>
+          <h2>Patch-Based Masked Geometry Image Learning</h2>
+          <p class="section-desc">Bridging irregular triangle meshes and fast CNN optimization without topological restrictions.</p>
+        </div>
+
+        <div class="formula-grid">
+          <div class="card formula-card">
+            <span class="hi-num">EQ. (4) &middot; TANGENTIAL FREEDOM</span>
+            <h3>Masked Local Proximity Loss</h3>
+            <div class="formula-eq"><em>L</em><sub>prox</sub> = &Sigma;<sub><em>p</em> &isin; <em>M</em><sub>exp</sub></sub> min<sub><em>q</em> &isin; &Omega;<sub><em>R</em></sub>(<em>p</em>)</sub> &Vert; <strong>Y</strong>(<em>p</em>) &minus; <strong>X</strong>(<em>q</em>) &Vert;<sub>2</sub><sup>2</sup></div>
+            <p class="formula-note">Comparing against a local <code>R=5</code> sliding window on input <strong>X</strong> allows vertices to glide tangentially while preserving global silhouette.</p>
+          </div>
+          <div class="card formula-card">
+            <span class="hi-num">EQS. (5&ndash;6) &middot; SCALE-INVARIANT ZERO K</span>
+            <h3>Hexagonal Angle-Deficit Curvature</h3>
+            <div class="formula-eq"><em>L</em><sub>gauss</sub> = &Sigma;<sub><em>p</em> &isin; <em>M</em><sub>gc</sub></sub> | 2&pi; &minus; &Sigma;<sub><em>k</em>=1</sub><sup>6</sup> &theta;<sub><em>k</em></sub>(<strong>Y</strong>, <em>p</em>) |</div>
+            <p class="formula-note">7-point hexagonal erosion stencil <code>W<sub>gc</sub></code> prevents border stencil leakage and eliminates dividing by thin sliver triangle areas.</p>
+          </div>
+          <div class="card formula-card">
+            <span class="hi-num">SECTION 3.5 &middot; L-BFGS-B REFINEMENT</span>
+            <h3>Two-Stage Analytical Post-Processing</h3>
+            <div class="formula-eq">min <em>w<sub>p</sub> d</em>(<em>v</em>)<sup>2</sup> + <em>w<sub>s</sub></em>&Sigma;&Vert;&Delta;<sub>seam</sub><em>v</em>&Vert;<sup>2</sup> &rarr; |<em>K</em><sub>int</sub>| &le; 5&times;10<sup>-4</sup></div>
+            <p class="formula-note">Stage 1 smooths seam slits &amp; 1-rings; Algorithm 1 alternates global/local interior solves until 97%&ndash;100% of vertices are strictly developable.</p>
+          </div>
+        </div>
+
+        <div class="method-shell card">
+          <div class="method-tabs" role="tablist" aria-label="Method stages">
+            <button class="tab-btn active" type="button" data-method="pipeline">Pipeline Overview (Fig. 2)</button>
+            <button class="tab-btn" type="button" data-method="sampling">Bidirectional UV Sampling (Fig. 3)</button>
+            <button class="tab-btn" type="button" data-method="stencils">Masked Loss Stencils (Fig. 4)</button>
+            <button class="tab-btn" type="button" data-method="postproc">Two-Stage Post-Processing (Fig. 6)</button>
+            <button class="tab-btn" type="button" data-method="motivation">Spline vs. Patch (Fig. 1)</button>
+          </div>
+
+          <div class="method-view">
+            <div class="method-img-wrap">
+              <img id="method-img" src="assets/figures/patch_process.jpg" alt="Patch developable learning pipeline" class="zoomable" />
+            </div>
+            <div class="method-caption">
+              <h3 id="method-title">Two-Stage Coarse-to-Fine Patch Pipeline (Section 3)</h3>
+              <p id="method-desc">
+                Any surface patch with arbitrary boundary shape (or interior holes) is parameterized with angle-preserving LSCM UV coordinates and resampled into a (64, 64, 4) normalized masked geometry image. A coarse ResUNet followed by a secondary-dataset-trained fine ResUNet eliminates Gaussian curvature while preserving boundary fidelity before barycentric inverse sampling reconstructs the triangular mesh.
+              </p>
+              <div class="training-summary">
+                <strong>7-Stage Curriculum:</strong> 48,359 train / 6,259 test patches (Bezier + Poisson <code>random_ring</code> + Zhao2023 near-developable blocks) &rarr; MAE + Area-Gauss pretraining &rarr; Local-minima + Angle-deficit fine-tuning (Coarse &rarr; <code>opt2</code> &rarr; Fine).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / Code & Cloud Drive -->
+    <section class="section section-alt" id="code">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">07 / Open-Source Release</span>
+          <h2>Quickstart CLI, Offline 3D Studio, Blender Addon &amp; Cloud Drive</h2>
+          <p class="section-desc">Everything needed to install, infer, evaluate, train from scratch, and render paper figures.</p>
+        </div>
+
+        <div class="code-shell card">
+          <div class="code-tabs">
+            <button class="tab-btn active" type="button" data-code="setup">1. Setup &amp; Tests</button>
+            <button class="tab-btn" type="button" data-code="studio">2. Web 3D Studio</button>
+            <button class="tab-btn" type="button" data-code="infer">3. Patch / Mesh CLI</button>
+            <button class="tab-btn" type="button" data-code="eval">4. Reproduce Paper</button>
+            <button class="tab-btn" type="button" data-code="train">5. Train Curriculum</button>
+            <button class="tab-btn" type="button" data-code="blender">6. Blender Addon</button>
+          </div>
+
+          <div class="code-box">
+            <button class="copy-code-btn" type="button" id="copy-code-btn">Copy</button>
+            <pre><code id="code-snippet">git clone https://github.com/chaoyunwang/I-DevNet.git
+cd I-DevNet
+conda create -n idevnet python=3.10 -y && conda activate idevnet
+pip install -e ".[full]"
+python -m unittest discover -s tests -v</code></pre>
+          </div>
+        </div>
+
+        <div class="assets-hub" id="clouddrive">
+          <h3>External Datasets, Addon Bundle, `.blend` Scenes &amp; Archival Media (<code>scripts/download_assets.py</code>)</h3>
+          <div class="assets-grid">
+            <div class="asset-card card">
+              <h4>Stratified Real `.npy` Subset (247.9 MiB)</h4>
+              <p>2,500 train + 600 test <code>(64,64,4)</code> real patches for rapid GPU convergence verification (<code>--subset</code>).</p>
+              <a class="badge-soon" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">HF Hub (<code>--subset</code>)</a>
+            </div>
+            <div class="asset-card card">
+              <h4>Full Training Archive (2.72 GiB)</h4>
+              <p>Complete 29,909 train / 6,259 test split (Bezier + Poisson rings) plus near-dev block pipeline (<code>--full-dataset</code>).</p>
+              <a class="badge-soon" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">HF Hub (<code>--full-dataset</code>)</a>
+            </div>
+            <div class="asset-card card">
+              <h4>Blender Scenes &amp; Textures (105.0 MiB)</h4>
+              <p>All 8 repaired paper <code>.blend</code> scenes (<code>bunny</code>, <code>dog</code>, <code>kitten</code>, <code>patch</code>, <code>patch_noise</code>, <code>tri_drag</code>, <code>interactive_cut_bunny</code>, <code>model_video</code>).</p>
+              <a class="badge-soon" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">HF Hub (<code>--blender-scenes</code>)</a>
+            </div>
+            <div class="asset-card card">
+              <h4>Standalone Blender Addon + ONNX (20.0 MiB)</h4>
+              <p>Ready-to-install Blender 3.6&ndash;5.x <code>.zip</code> with bundled Coarse + Fine ONNX weights (<code>--blender-addon</code>).</p>
+              <a class="badge-soon" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data/resolve/main/patch_dev_addon_v1.0.0_with_onnx.zip" target="_blank" rel="noopener">Direct .ZIP (<code>--blender-addon</code>)</a>
+            </div>
+            <div class="asset-card card">
+              <h4><code>block_data</code>, Blocks &amp; Sources (252 MiB)</h4>
+              <p>Zhao et al. (2023) 237 pairs (123.8 MiB), 4,000 near-dev blocks (80.4 MiB), and Visio/KeyShot sources (47.6 MiB).</p>
+              <a class="badge-soon" href="https://github.com/chaoyunwang/I-DevNet/blob/release/v1.0/docs/CLOUD_DRIVE_ASSETS.md" target="_blank" rel="noopener">Manifest &amp; SHA256</a>
+            </div>
+            <div class="asset-card card">
+              <h4>4K Demo Videos &amp; PPT Decks (2.28 GiB)</h4>
+              <p>8 uncompressed 4K/1080p demo &amp; cardstock turntable MP4s plus original research PPT decks (<code>--media-4k --ppts</code>).</p>
+              <a class="badge-soon" href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">HF Hub (<code>--media-4k</code>)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 / BibTeX -->
+    <section class="section" id="citation">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">08 / Citation</span>
+          <h2>BibTeX</h2>
+        </div>
+        <div class="bib-card card">
+          <button class="copy-code-btn" type="button" data-copy-target="bibtex-main">Copy BibTeX</button>
+          <pre><code id="bibtex-main">@article{wang2025interactive,
+  title={Interactive design of developable surfaces by patch-based learning},
+  author={Wang, Chaoyun and Wang, Jianlei and Tang, Chengcheng and Zheng, Nanning and Jiang, Caigui},
+  journal={Computer-Aided Design},
+  pages={103970},
+  year={2025},
+  publisher={Elsevier}
+}
+
+@inproceedings{wang2024gso,
+  title={GSO-Net: Grid Surface Optimization via Learning Geometric Constraints},
+  author={Wang, Chaoyun and Xin, Jingmin and Zheng, Nanning and Jiang, Caigui},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2024}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>I-DevNet &middot; Apache 2.0 License &middot; <a href="https://huggingface.co/spaces/Chao-Yun/I-DevNet" target="_blank" rel="noopener">HF Live Space</a> &middot; <a href="https://huggingface.co/Chao-Yun/I-DevNet" target="_blank" rel="noopener">HF Models</a> &middot; <a href="https://huggingface.co/datasets/Chao-Yun/I-DevNet-Data" target="_blank" rel="noopener">HF Datasets</a> &middot; <a href="https://github.com/chaoyunwang/I-DevNet" target="_blank" rel="noopener">GitHub</a></span>
+      <span id="copy-toast" class="copy-toast" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>
