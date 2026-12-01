@@ -1,0 +1,23 @@
+{
+  "stage": "fine",
+  "seed": 42,
+  "arch": "resunet",
+  "pretrain_model": "checkpoints/coarse_model.pth",
+  "num_epochs": 1000,
+  "batch_size": 128,
+  "lr": 0.00001,
+  "grad_clip": 0.001,
+  "num_workers": 4,
+  "preload": false,
+  "save_every": 100,
+  "aug_low": 0.0,
+  "aug_high": 0.3,
+  "loss": {
+    "prox_mode": "local_minima_sq",
+    "window_size": 5,
+    "gauss_mode": "angle",
+    "w_prox": 1.0,
+    "w_fair": 0.0,
+    "w_gauss": 1.0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "stage": "stage1_mae",
+  "description": "Stage 1: Masked MAE proximity + area-normalized Gaussian curvature on 29,909 Bezier+random_ring patches (Stage 1a used w_prox=10 for 983 epochs -> mae1000; Stage 1c resumed with w_prox=5 for 573 epochs -> mae1573)",
+  "seed": 42,
+  "arch": "resunet",
+  "num_epochs": 1573,
+  "batch_size": 256,
+  "lr": 0.0001,
+  "grad_clip": 0.001,
+  "num_workers": 4,
+  "preload": false,
+  "save_every": 100,
+  "aug_low": 0.0,
+  "aug_high": 0.3,
+  "loss": {
+    "prox_mode": "mae",
+    "window_size": 5,
+    "gauss_mode": "area",
+    "w_prox": 5.0,
+    "w_fair": 1.0,
+    "w_gauss": 1.0
+  }
+}

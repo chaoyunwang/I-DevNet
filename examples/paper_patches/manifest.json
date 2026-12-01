@@ -1,0 +1,139 @@
+{
+  "fig08_smooth": [
+    {
+      "name": "smooth_1",
+      "input": "fig08_smooth/smooth_1_input.obj",
+      "ref_opt": "fig08_smooth/smooth_1_ref_opt.obj"
+    },
+    {
+      "name": "smooth_2",
+      "input": "fig08_smooth/smooth_2_input.obj",
+      "ref_opt": "fig08_smooth/smooth_2_ref_opt.obj"
+    },
+    {
+      "name": "smooth_3",
+      "input": "fig08_smooth/smooth_3_input.obj",
+      "ref_opt": "fig08_smooth/smooth_3_ref_opt.obj"
+    },
+    {
+      "name": "smooth_4",
+      "input": "fig08_smooth/smooth_4_input.obj",
+      "ref_opt": "fig08_smooth/smooth_4_ref_opt.obj"
+    },
+    {
+      "name": "smooth_5",
+      "input": "fig08_smooth/smooth_5_input.obj",
+      "ref_opt": "fig08_smooth/smooth_5_ref_opt.obj"
+    }
+  ],
+  "fig09_model": [
+    {
+      "name": "bunny_part1",
+      "input": "fig09_model/bunny_part1_input.obj",
+      "ref_opt": "fig09_model/bunny_part1_ref_opt.obj"
+    },
+    {
+      "name": "bunny_part3",
+      "input": "fig09_model/bunny_part3_input.obj",
+      "ref_opt": "fig09_model/bunny_part3_ref_opt.obj"
+    },
+    {
+      "name": "rabbit_1",
+      "input": "fig09_model/rabbit_1_input.obj",
+      "ref_opt": "fig09_model/rabbit_1_ref_opt.obj"
+    },
+    {
+      "name": "rabbit_2",
+      "input": "fig09_model/rabbit_2_input.obj",
+      "ref_opt": "fig09_model/rabbit_2_ref_opt.obj"
+    },
+    {
+      "name": "einstein",
+      "input": "fig09_model/einstein_input.obj",
+      "ref_opt": "fig09_model/einstein_ref_opt.obj"
+    }
+  ],
+  "fig10_resolution": [
+    {
+      "name": "res_500",
+      "input": "fig10_resolution/res_500_input.obj",
+      "ref_opt": "fig10_resolution/res_500_ref_opt.obj"
+    },
+    {
+      "name": "res_1000",
+      "input": "fig10_resolution/res_1000_input.obj",
+      "ref_opt": "fig10_resolution/res_1000_ref_opt.obj"
+    },
+    {
+      "name": "res_2000",
+      "input": "fig10_resolution/res_2000_input.obj",
+      "ref_opt": "fig10_resolution/res_2000_ref_opt.obj"
+    },
+    {
+      "name": "res_4096",
+      "input": "fig10_resolution/res_4096_input.obj",
+      "ref_opt": "fig10_resolution/res_4096_ref_opt.obj"
+    }
+  ],
+  "fig11_hole": [
+    {
+      "name": "hole_cad4",
+      "input": "fig11_hole/hole_cad4_input.obj",
+      "ref_opt": "fig11_hole/hole_cad4_ref_opt.obj"
+    },
+    {
+      "name": "hole_center",
+      "input": "fig11_hole/hole_center_input.obj",
+      "ref_opt": "fig11_hole/hole_center_ref_opt.obj"
+    },
+    {
+      "name": "hole_array",
+      "input": "fig11_hole/hole_array_input.obj",
+      "ref_opt": "fig11_hole/hole_array_ref_opt.obj"
+    },
+    {
+      "name": "hole_tog",
+      "input": "fig11_hole/hole_tog_input.obj",
+      "ref_opt": "fig11_hole/hole_tog_ref_opt.obj"
+    },
+    {
+      "name": "hole_chi",
+      "input": "fig11_hole/hole_chi_input.obj",
+      "ref_opt": "fig11_hole/hole_chi_ref_opt.obj"
+    }
+  ],
+  "fig12_nonuniform": [
+    {
+      "name": "cyclide_uniform",
+      "input": "fig12_nonuniform/cyclide_uniform_input.obj",
+      "ref_opt": "fig12_nonuniform/cyclide_uniform_ref_opt.obj"
+    },
+    {
+      "name": "cyclide_nonuniform",
+      "input": "fig12_nonuniform/cyclide_nonuniform_input.obj",
+      "ref_opt": "fig12_nonuniform/cyclide_nonuniform_ref_opt.obj"
+    }
+  ],
+  "fig13_noise": [
+    {
+      "name": "noise_0.0",
+      "input": "fig13_noise/noise_0.0_input.obj",
+      "ref_opt": "fig13_noise/noise_0.0_ref_opt.obj"
+    },
+    {
+      "name": "noise_0.5",
+      "input": "fig13_noise/noise_0.5_input.obj",
+      "ref_opt": "fig13_noise/noise_0.5_ref_opt.obj"
+    },
+    {
+      "name": "noise_1.0",
+      "input": "fig13_noise/noise_1.0_input.obj",
+      "ref_opt": "fig13_noise/noise_1.0_ref_opt.obj"
+    },
+    {
+      "name": "noise_2.0",
+      "input": "fig13_noise/noise_2.0_input.obj",
+      "ref_opt": "fig13_noise/noise_2.0_ref_opt.obj"
+    }
+  ]
+}

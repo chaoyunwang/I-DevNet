@@ -1,0 +1,3 @@
+针对模型的渲染变换是filmic，胶片效果是high contrast
+
+针对patch则是使用标准变换，胶片效果是medium hiegh contrast

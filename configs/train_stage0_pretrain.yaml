@@ -1,0 +1,23 @@
+{
+  "stage": "pretrain",
+  "description": "Stage 0: GSO-Net masked grid autoencoder identity initialization (checkpoint_init9000.pth)",
+  "seed": 42,
+  "arch": "resunet",
+  "num_epochs": 1000,
+  "batch_size": 256,
+  "lr": 0.001,
+  "grad_clip": 0.001,
+  "num_workers": 4,
+  "preload": false,
+  "save_every": 100,
+  "aug_low": 0.0,
+  "aug_high": 0.3,
+  "loss": {
+    "prox_mode": "mse",
+    "window_size": 5,
+    "gauss_mode": "angle",
+    "w_prox": 1.0,
+    "w_fair": 0.0,
+    "w_gauss": 0.0
+  }
+}

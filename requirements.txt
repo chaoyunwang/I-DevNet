@@ -1,0 +1,17 @@
+# Core scientific and deep learning dependencies
+numpy>=1.24
+scipy>=1.10
+torch>=2.0
+torchvision>=0.15
+trimesh>=4.0
+matplotlib>=3.7
+joblib>=1.2
+tqdm>=4.64
+
+# Recommended accelerations & optional backends (built-in fallbacks exist if omitted)
+rtree>=1.0
+opencv-python>=4.7
+pillow>=9.5
+onnxruntime>=1.16
+rectpack>=0.2
+pyyaml>=6.0

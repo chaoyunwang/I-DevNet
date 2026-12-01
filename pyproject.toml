@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patch-dev"
+version = "1.0.0"
+description = "Interactive Design of Developable Surfaces by Patch-based Learning (CAD 2025)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Chaoyun Wang" },
+  { name = "Jianlei Wang" },
+  { name = "Chengcheng Tang" },
+  { name = "Nanning Zheng" },
+  { name = "Caigui Jiang" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "trimesh>=4.0",
+  "matplotlib>=3.7",
+  "joblib>=1.2",
+  "tqdm>=4.64",
+  "pyyaml>=6.0"
+]
+
+[project.optional-dependencies]
+onnx = ["onnx>=1.14", "onnxruntime>=1.16"]
+spatial = ["rtree>=1.0"]
+cv = ["opencv-python>=4.7"]
+pdf = ["rectpack>=0.2", "pillow>=9.5"]
+full = ["onnx>=1.14", "onnxruntime>=1.16", "rtree>=1.0", "opencv-python>=4.7", "rectpack>=0.2", "pillow>=9.5", "pyyaml>=6.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

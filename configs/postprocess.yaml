@@ -1,0 +1,19 @@
+{
+  "slit_boundary": {
+    "w_d": 1.0,
+    "w_p": 0.01,
+    "w_s": 0.01,
+    "maxiter": 30,
+    "gtol": 0.001
+  },
+  "interior": {
+    "kappa_th": 0.0005,
+    "max_epochs": 50,
+    "lbfgs_iters": 20,
+    "w_p": 0.00001,
+    "stall_ratio": 0.99,
+    "stall_patience": 2,
+    "allow_remesh": true,
+    "n_jobs": -1
+  }
+}

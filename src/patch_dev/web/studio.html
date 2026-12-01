@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I-DevNet — Side-by-Side 3D Web Studio (Offline Mode)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script>
+    window.IDEVNET_STUDIO_CONFIG = {
+      assetsBase: "/api/assets",
+      modelsBase: "/checkpoints",
+      fallbackModelsBase: "https://huggingface.co/Chao-Yun/I-DevNet/resolve/main",
+      hasLocalBackend: true
+    };
+  </script>
+  <style>
+    :root { --bg: #faf8f4; --surface: #ffffff; --ink: #171c23; --muted: #52606d; --border: #e1dad0; --cobalt: #1d4e89; --vermilion: #c83e37; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    header h1 { font-family: "Fraunces", serif; font-size: 1.2rem; margin: 0; }
+    .cli-tabs { display: flex; gap: 8px; }
+    .badge { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--cobalt); background: #eef4fb; border: 1px solid #cadbf0; padding: 4px 10px; border-radius: 999px; }
+    .studio-shell { max-width: 1380px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 350px 1fr; gap: 18px; }
+    @media (max-width: 960px) { .studio-shell { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 11px; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: flex; justify-content: space-between; }
+    select, .file-btn, .action-btn { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+    .action-btn.primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); font-weight: 600; }
+    .action-btn.accent { background: var(--vermilion); color: #fff; border-color: var(--vermilion); font-weight: 600; }
+    .studio-btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .studio-btn-row-2, .studio-btn-row-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pill-btn { padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: #faf8f4; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
+    .pill-btn.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .pill-btn.btn-demo-accent { border-color: var(--vermilion); color: var(--vermilion); background: #fdf3f2; }
+    .pill-btn.btn-demo-accent.active { background: var(--vermilion); color: #fff; }
+    input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; cursor: pointer; }
+    .hidden { display: none !important; }
+    .viewport-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .studio-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: #fcfaf6; }
+    .studio-toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .canvas-wrap { position: relative; height: 560px; width: 100%; background: #f5f2eb; }
+    .canvas-wrap.is-dark { background: #121722; }
+    .vp-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(29,78,137,0.35); transform: translateX(-1px); pointer-events: none; z-index: 3; }
+    .vp-badge { position: absolute; top: 10px; z-index: 4; pointer-events: none; max-width: calc(50% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); color: var(--ink); }
+    .vp-badge-left { left: 12px; }
+    .vp-badge-right { right: 12px; border-color: #cadbf0; color: var(--cobalt); }
+    .studio-legend { display: flex; align-items: center; gap: 10px; padding: 7px 18px; border-top: 1px solid var(--border); background: #faf8f4; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted); }
+    .legend-title { font-weight: 600; color: var(--ink); }
+    .legend-bar { display: inline-block; width: 120px; height: 9px; border-radius: 999px; border: 1px solid var(--border); }
+    .legend-bwr { background: linear-gradient(90deg, #1e56a0 0%, #f7f5f0 50%, #c83e37 100%); }
+    .legend-haus { background: linear-gradient(90deg, #e2dfda 0%, #ef7a6d 48%, #d62424 100%); }
+    .slider-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+    .slider-cell { display: flex; flex-direction: column; gap: 3px; }
+    .hud-bar { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; padding: 11px 18px; border-top: 1px solid var(--border); background: #fcfaf6; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; }
+    .hud-item span { color: var(--muted); display: block; font-size: 0.68rem; }
+    .hud-item strong { color: var(--ink); }
+    .studio-status-box { font-size: 0.77rem; color: var(--cobalt); padding: 8px 11px; background: #f2eee6; border-radius: 8px; font-family: "JetBrains Mono", monospace; }
+    .studio-status-box.is-error { color: var(--vermilion); background: #fbeeed; }
+    .geo-preview-box { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #faf8f4; }
+    .geo-preview-head { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--muted); margin-bottom: 5px; }
+    #geo-image-canvas { width: 100%; height: auto; aspect-ratio: 132 / 64; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--border); display: block; background: #171c23; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>I-DevNet — Side-by-Side 3D Studio (Zero Blender)</h1>
+    <div id="cli-studio-tabs" class="cli-tabs">
+      <button type="button" class="pill-btn active" data-cli-workbench="patch">Workbench A: Patch ONNX</button>
+      <button type="button" class="pill-btn" data-cli-workbench="model">Workbench B: 3D Models</button>
+    </div>
+    <span class="badge">Local Python + ONNX WebGL Backend</span>
+  </header>
+
+  <main id="idevnet-patch-studio" class="studio-shell">
+    <aside class="panel">
+      <div id="studio-status" class="studio-status-box">Initializing 3D Studio...</div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="studio-patch-select">29 Preset &amp; Paper Patches</label>
+        <select id="studio-patch-select">
+          <option value="patch_811v">Freeform Saddle (811v)</option>
+          <option value="cad_patch">CAD Double-Curved Panel</option>
+          <option value="cad_hole">CAD Panel w/ Cutout Hole</option>
+          <option value="piece_1">Curved Shell Strip</option>
+          <option value="smooth_1">Smooth Wave I</option>
+          <option value="einstein">Einstein Bust Patch</option>
+          <option value="hole_array">3x3 Perforated Array</option>
+          <option value="cyclide_nonuniform">Dupin Cyclide (Non-Uniform)</option>
+          <option value="noise_1_0">Gaussian Noise 1.0%</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="studio-obj-upload">Custom Patch (.obj)</label>
+        <input id="studio-obj-upload" type="file" accept=".obj" class="file-btn" />
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>3D Lattice Cage (FFD)</span></div>
+        <div class="studio-btn-row-2">
+          <button type="button" class="pill-btn active" data-cage-mode="2x2x2">2&times;2&times;2 Box</button>
+          <button type="button" class="pill-btn" data-cage-mode="3x3x2">3&times;3&times;2 Curved</button>
+        </div>
+        <div class="studio-btn-row-3">
+          <button type="button" class="pill-btn" data-cage-pose="corner">Corner Pull</button>
+          <button type="button" class="pill-btn" data-cage-pose="saddle">Saddle Warp</button>
+          <button type="button" class="pill-btn" data-cage-pose="twist">Helical Twist</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Output Method</span></div>
+        <div class="studio-btn-row-4">
+          <button type="button" class="pill-btn active" data-output-mode="onnx2">ONNX C+Fine</button>
+          <button type="button" class="pill-btn" data-output-mode="onnx1">ONNX Coarse</button>
+          <button type="button" class="pill-btn hidden" data-output-mode="ref">Stage 2 Ref</button>
+          <button type="button" class="pill-btn" data-output-mode="raw">Raw Input</button>
+        </div>
+      </div>
+      <div class="slider-grid-2">
+        <div class="slider-cell">
+          <div class="ctrl-label"><span>Arch / Bend</span><span id="val-bend">0.00</span></div>
+          <input id="slider-bend" type="range" min="-1" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-cell">
+          <div class="ctrl-label"><span>Twist</span><span id="val-twist">0.00</span></div>
+          <input id="slider-twist" type="range" min="-1" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-cell">
+          <div class="ctrl-label"><span>Saddle</span><span id="val-saddle">0.00</span></div>
+          <input id="slider-saddle" type="range" min="-1" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-cell">
+          <div class="ctrl-label"><span>Noise</span><span id="val-noise">0.0%</span></div>
+          <input id="slider-noise" type="range" min="0" max="2.0" step="0.1" value="0" />
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Surface Shading</span></div>
+        <div class="studio-btn-row-4">
+          <button type="button" class="pill-btn active" data-patch-shading="steel">CAD Steel</button>
+          <button type="button" class="pill-btn" data-patch-shading="curvature">Signed K (bwr)</button>
+          <button type="button" class="pill-btn" data-patch-shading="zebra">Zebra Rulings</button>
+          <button type="button" class="pill-btn" data-patch-shading="clay">PBR Clay</button>
+        </div>
+      </div>
+      <label class="chk-row"><input id="chk-handles" type="checkbox" checked /> 3D Lattice Control Cage (Left)</label>
+      <label class="chk-row"><input id="chk-ghost" type="checkbox" /> Input Wireframe Ghost (Right)</label>
+      <label class="chk-row"><input id="chk-patch-wire" type="checkbox" /> Extra Triangle Edges</label>
+      <div class="geo-preview-box">
+        <div class="geo-preview-head"><span>64&times;64 Geometry Image</span><span>In | Out</span></div>
+        <canvas id="geo-image-canvas" width="132" height="64"></canvas>
+      </div>
+      <button id="btn-reset-patch" type="button" class="action-btn">Reset Cage &amp; Deformation</button>
+      <div class="studio-btn-row-2">
+        <button id="btn-export-input-obj" type="button" class="action-btn">Input .OBJ</button>
+        <button id="btn-export-obj" type="button" class="action-btn primary">Output .OBJ</button>
+      </div>
+      <div id="studio-local-backend-bar" class="studio-btn-row-2">
+        <button id="btn-stage2-refine" type="button" class="action-btn accent">Stage 2 Refine</button>
+        <button id="btn-export-pdf" type="button" class="action-btn primary">A4 Paper PDF</button>
+      </div>
+    </aside>
+
+    <section class="viewport-card">
+      <div class="studio-toolbar">
+        <div class="studio-toolbar-group">
+          <button type="button" class="pill-btn active" data-patch-view="split">Side-by-Side (Input | Output)</button>
+          <button type="button" class="pill-btn" data-patch-view="single">Single Output Focus</button>
+          <button id="btn-sculpt-demo" type="button" class="pill-btn btn-demo-accent">Fig. 7 Cage Demo</button>
+        </div>
+        <div class="studio-toolbar-group">
+          <button id="btn-patch-theme" type="button" class="pill-btn">Dark CAD</button>
+          <button id="btn-patch-autorotate" type="button" class="pill-btn">Auto-Rotate</button>
+          <button id="btn-patch-reset-cam" type="button" class="pill-btn">Reset View</button>
+        </div>
+      </div>
+      <div id="patch-canvas-wrap" class="canvas-wrap">
+        <div id="vp-divider" class="vp-divider" aria-hidden="true"></div>
+        <span id="vp-badge-left" class="vp-badge vp-badge-left">INPUT</span>
+        <span id="vp-badge-right" class="vp-badge vp-badge-right">OUTPUT</span>
+      </div>
+      <div id="studio-legend-patch" class="studio-legend"></div>
+      <div class="hud-bar">
+        <div class="hud-item"><span>Gaussian |K|_mean (In -> Out)</span><strong id="hud-kmean">—</strong></div>
+        <div class="hud-item"><span>Output K_max</span><strong id="hud-kmax">—</strong></div>
+        <div class="hud-item"><span>Mean Shift d_Ha</span><strong id="hud-dha">—</strong></div>
+        <div class="hud-item"><span>Inference</span><strong id="hud-latency">—</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="idevnet-model-studio" class="studio-shell hidden">
+    <aside class="panel">
+      <div id="model-status" class="studio-status-box">Loading 3D Models...</div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>3D Model (Table 1)</span></div>
+        <div class="studio-btn-row-3">
+          <button type="button" class="pill-btn active" data-model-name="bunny">Bunny</button>
+          <button type="button" class="pill-btn" data-model-name="dog">Dog</button>
+          <button type="button" class="pill-btn" data-model-name="kitten">Kitten</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Left Comparison Reference</span></div>
+        <div class="studio-btn-row-3">
+          <button type="button" class="pill-btn active" data-model-left="input">Input</button>
+          <button type="button" class="pill-btn" data-model-left="seg_input">Seg Seams</button>
+          <button type="button" class="pill-btn" data-model-left="ion2020">Ion 2020</button>
+          <button type="button" class="pill-btn" data-model-left="zhao2022">Zhao 2022</button>
+          <button type="button" class="pill-btn" data-model-left="baseline">Zhao 2023</button>
+          <button type="button" class="pill-btn" data-model-left="ours_before_merge">Pre-Merge</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Right Target</span></div>
+        <div class="studio-btn-row-2">
+          <button type="button" class="pill-btn active" data-model-right="ours_final">Ours (Final)</button>
+          <button type="button" class="pill-btn" data-model-right="ours_before_merge">Pre-Merge</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Visualization</span></div>
+        <div class="studio-btn-row-2">
+          <button type="button" class="pill-btn active" data-model-shading="patches">Patch Colors</button>
+          <button type="button" class="pill-btn" data-model-shading="curvature">Signed K (bwr)</button>
+          <button type="button" class="pill-btn" data-model-shading="hausdorff">Hausdorff Err</button>
+          <button type="button" class="pill-btn" data-model-shading="clay">PBR Clay</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Explode Patches</span><span id="val-explode">0%</span></div>
+        <input id="slider-explode" type="range" min="0" max="100" step="2" value="0" />
+      </div>
+      <label class="chk-row"><input id="chk-seams" type="checkbox" checked /> Show Patch Crease Seams</label>
+      <label class="chk-row"><input id="chk-model-wire" type="checkbox" /> Mesh Edges</label>
+      <div class="studio-btn-row-2">
+        <button id="btn-model-export-left" type="button" class="action-btn">Left .OBJ</button>
+        <button id="btn-model-export-right" type="button" class="action-btn primary">Right .OBJ</button>
+      </div>
+    </aside>
+
+    <section class="viewport-card">
+      <div class="studio-toolbar">
+        <div class="studio-toolbar-group">
+          <button type="button" class="pill-btn active" data-model-view="split">Side-by-Side (Left | Right)</button>
+          <button type="button" class="pill-btn" data-model-view="single">Single Target Focus</button>
+        </div>
+        <div class="studio-toolbar-group">
+          <button id="btn-model-theme" type="button" class="pill-btn">Dark CAD</button>
+          <button id="btn-model-autorotate" type="button" class="pill-btn">Auto-Rotate</button>
+          <button id="btn-model-reset-cam" type="button" class="pill-btn">Reset View</button>
+        </div>
+      </div>
+      <div id="model-canvas-wrap" class="canvas-wrap">
+        <div id="model-vp-divider" class="vp-divider" aria-hidden="true"></div>
+        <span id="model-badge-left" class="vp-badge vp-badge-left">INPUT</span>
+        <span id="model-badge-right" class="vp-badge vp-badge-right">OURS</span>
+      </div>
+      <div id="studio-legend-model" class="studio-legend"></div>
+      <div class="hud-bar">
+        <div class="hud-item"><span>Patches (L -> R)</span><strong id="hud-model-np">—</strong></div>
+        <div class="hud-item"><span>K_mean (L -> R)</span><strong id="hud-model-kmean">—</strong></div>
+        <div class="hud-item"><span>Right K_max</span><strong id="hud-model-kmax">—</strong></div>
+        <div class="hud-item"><span>Right d_Ha</span><strong id="hud-model-dha">—</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/studio.js"></script>
+</body>
+</html>

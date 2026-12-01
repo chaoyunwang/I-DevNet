@@ -1,0 +1,23 @@
+{
+  "stage": "coarse",
+  "description": "Stage 5: Pure angle-deficit Gaussian curvature (|2pi - sum theta|) fine-tuning producing the final Coarse Model (Developable_mae1573_local_block_subsample_fine_angle_weight2)",
+  "seed": 42,
+  "arch": "resunet",
+  "num_epochs": 200,
+  "batch_size": 256,
+  "lr": 0.00001,
+  "grad_clip": 0.001,
+  "num_workers": 4,
+  "preload": false,
+  "save_every": 50,
+  "aug_low": 0.0,
+  "aug_high": 0.3,
+  "loss": {
+    "prox_mode": "local_minima_sq",
+    "window_size": 5,
+    "gauss_mode": "angle",
+    "w_prox": 1.0,
+    "w_fair": 0.0,
+    "w_gauss": 2.0
+  }
+}

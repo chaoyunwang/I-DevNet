@@ -1,0 +1,23 @@
+{
+  "stage": "stage2_local",
+  "description": "Stages 2-4: Regional local-minima (R=5) + area Gaussian across local (242ep) -> +block (128ep) -> +subsample & mask>=1000 filter (656ep)",
+  "seed": 42,
+  "arch": "resunet",
+  "num_epochs": 656,
+  "batch_size": 256,
+  "lr": 0.0001,
+  "grad_clip": 0.001,
+  "num_workers": 4,
+  "preload": false,
+  "save_every": 100,
+  "aug_low": 0.0,
+  "aug_high": 0.3,
+  "loss": {
+    "prox_mode": "local_minima_sq",
+    "window_size": 5,
+    "gauss_mode": "area",
+    "w_prox": 100.0,
+    "w_fair": 50.0,
+    "w_gauss": 1.0
+  }
+}
